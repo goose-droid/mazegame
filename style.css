@@ -17,17 +17,8 @@ body {
     padding-top: 5px;
 }
 
-@media (max-width: 1000px) {
-    #wrapper {
-        width: 100%;
-    }
-}
 
-@media (max-width: 800px) {
-    main {
-        flex-direction: column;
-    }
-}
+
 
 
 
@@ -96,11 +87,6 @@ button:disabled {
     /*align-items: center;*/
 }
 
-@media (max-width: 450px) {
-    #main-buttons {
-        flex-direction: column;
-    }
-}
 
 #location {
     text-align: center;
@@ -168,4 +154,42 @@ canvas {
 
 #left-column {
     flex: 1;
+}
+
+@media (max-width: 1000px) {
+    #wrapper {
+        width: 100%;
+    }
+}
+
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 450px) {
+    #main-buttons {
+        flex-direction: column;
+        justify-content: center;
+    }
+    .directional-buttons {
+        padding-top: 0px;
+        padding-bottom: 15px;
+    }
+    #torch-count p {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+    #arrow-keys-status p {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+    h1 {
+        margin-bottom: 5px;
+    }
+    #wrapper {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
 }
