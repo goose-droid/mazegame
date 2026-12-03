@@ -949,7 +949,7 @@ window.onload = (event) => {
     drawBackground(0, 0);
     drawChara();
     eventLock();
-    text.innerHTML = "<p>The goal of this game is to find the treasure chest, plus all the keys needed to open it. Click the directional buttons to move. Collect extra keys and use as little light as possible for a higher score.</p><p>If you toggle on keyboard controls, use the arrow keys to move, the enter key to \"continue\", and L to refill your lamp.</p>";
+    text.innerHTML = "<p>Find the treasure chest and at least 5 keys. Collect extra keys and use as little light as possible for a higher score! Keyboard controls: arrow keys to move, enter to \"continue\", and L to refill your lamp.</p>";
 }
 
 //button listeners
