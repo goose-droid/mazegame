@@ -80,13 +80,13 @@ const caves = [
     ["wall", "path", "water", "downarrow", "wall", "uparrow"],
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 5, 0],
-    [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0],
+    [0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0],
     [0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0],
     [0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0],
     [0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0],
-    [0, 1, 0, 1, 0, 0, 5, 1, 0, 1, 0, 1, 0, 1, 0],
+    [0, 1, 0, 3, 0, 0, 5, 1, 0, 1, 0, 1, 0, 1, 0],
     [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0],
-    [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 3, 0],
     [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0],
     [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0],
     [0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0],
@@ -95,7 +95,27 @@ const caves = [
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 ]
 
-const maps = [groundfloor, basement, cellar, caves];
+const catacombs = [
+    [15, 15, "wall", "Catacombs", 4],
+    ["wall", "path", "water", "downarrow", "wall", "uparrow"],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0],
+    [0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0],
+    [0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0],
+    [0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    [0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    [0, 0, 1, 5, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    [0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0],
+    [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+    [0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0],
+    [0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+]
+
+const maps = [groundfloor, basement, cellar, caves, catacombs];
 
 // Maze objects
 
@@ -104,7 +124,8 @@ let objectcoords = [
     [ [1, 10], [10, 7], [8, 13] ],
     [ [1, 10], [10, 7], [8, 13], [3, 5], [13, 13] ],
     [ [3, 5], [13, 13], [1, 13], [6, 6], [13, 5] ],
-    [ [1, 13], [6, 6], [13, 5] ]
+    [ [1, 13], [6, 6], [13, 5], [6, 3], [8, 13] ],
+    [ [6, 3], [8, 13] ]
 ];
 
 //object type. main index is map id, inner indices same as in objects array
@@ -112,7 +133,8 @@ let objecttypes = [
     [ "exit", "exit", "exit" ],
     [ "exit", "exit", "exit", "exit", "exit" ],
     [ "exit", "exit", "exit", "exit", "exit" ],
-    [ "exit", "exit", "exit", "exit"]
+    [ "exit", "exit", "exit", "exit", "exit"],
+    [ "exit", "exit"]
 ];
 
 //needed extra info for each object
@@ -120,14 +142,16 @@ let objectinfos = [
     [ [basement, 1, 10], [basement, 10, 7], [basement, 8, 13] ],
     [ [groundfloor, 1, 10], [groundfloor, 10, 7], [groundfloor, 8, 13], [cellar, 3, 5], [cellar, 13, 13] ],
     [ [basement, 3, 5], [basement, 13, 13], [caves, 1, 13], [caves, 6, 6], [caves, 13, 5] ],
-    [ [cellar, 1, 13], [cellar, 6, 6], [cellar, 13, 5] ]
+    [ [cellar, 1, 13], [cellar, 6, 6], [cellar, 13, 5], [catacombs, 6, 3], [catacombs, 8, 13] ],
+    [ [caves, 6, 3], [caves, 8, 13] ]
 ];
 
 let objectsprites = [
     [ null, null, null ],
     [ null, null, null, null, null ],
     [ null, null, null, null, null ],
-    [ null, null, null ]
+    [ null, null, null, null, null ],
+    [ null, null]
 ];
 
 const keysneededtowin = 5;
@@ -650,7 +674,7 @@ function foundChest(objectindex) {
     } else {
         let extrakeys = numberOfKeys - keysneededtowin;
         let score = (torches) + (2 * extrakeys);
-        text.innerHTML += `<p>Using ${keysneededtowin} keys, you opened the box and found a great treasure! You won the game with ${torches} refills remaining and collected ${extrakeys} extra keys.</p><p>Score: ${score}/16</p><p>To play again, refresh the page. The keys and chest are in a different spot every time!`;
+        text.innerHTML += `<p>Using ${keysneededtowin} keys, you opened the box and found a great treasure! You won the game with ${torches} refills remaining and collected ${extrakeys} extra keys.</p><p>Score: ${score}</p><p>To play again, refresh the page. The keys and chest are in a different spot every time!`;
         gameover = true;
         disableButtons();
     }
@@ -815,10 +839,10 @@ async function updatePosition(direction) {
     if (!dark) {
         torchSteps++;
     }
-    if (torchSteps > 60 && torchSteps < 100) {
+    if (torchSteps > 2000 && torchSteps < 30000) {
         lessDark = true;
     }
-    if (torchSteps > 100) {
+    if (torchSteps > 30000) {
         lessDark = false;
         dark = true;
         torchSteps = 0;
