@@ -388,25 +388,27 @@ function drawTile (type, canvasx, canvasy) {
     case "wall":
         switch(mapid) {
             case 0:
+                ctx.filter = "hue-rotate(0deg)";
                 ctx.drawImage(wall, canvasx, canvasy);
+                ctx.filter = "none";
                 break;
             case 1:
-                ctx.filter = "hue-rotate(45deg)";
+                ctx.filter = "hue-rotate(250deg)";
                 ctx.drawImage(wall, canvasx, canvasy);
                 ctx.filter = "none";
                 break;
             case 2:
-                ctx.filter = "hue-rotate(90deg)";
+                ctx.filter = "hue-rotate(100deg)";
                 ctx.drawImage(wall, canvasx, canvasy);
                 ctx.filter = "none";
                 break;
             case 3:
-                ctx.filter = "hue-rotate(125deg)";
+                ctx.filter = "hue-rotate(160deg)";
                 ctx.drawImage(wall, canvasx, canvasy);
                 ctx.filter = "none";
                 break;
             case 4:
-                ctx.filter = "hue-rotate(180deg)";
+                ctx.filter = "hue-rotate(180deg) brightness(50%) grayscale(50%)";
                 ctx.drawImage(wall, canvasx, canvasy);
                 ctx.filter = "none";
                 break;
