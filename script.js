@@ -466,10 +466,68 @@ function drawTile (type, canvasx, canvasy) {
         ctx.fillRect(canvasx, canvasy, 30, 30);
         break;
     case "uparrow":
-        ctx.drawImage(uparrow, canvasx, canvasy);
+        switch(mapid) {
+            case 0:
+                ctx.filter = "hue-rotate(0deg)";
+                ctx.drawImage(uparrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 1:
+                ctx.filter = "hue-rotate(250deg)";
+                ctx.drawImage(uparrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 2:
+                ctx.filter = "hue-rotate(100deg)";
+                ctx.drawImage(uparrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 3:
+                ctx.filter = "hue-rotate(160deg)";
+                ctx.drawImage(uparrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 4:
+                ctx.filter = "hue-rotate(180deg) brightness(50%) grayscale(50%)";
+                ctx.drawImage(uparrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            default:
+                ctx.drawImage(uparrow, canvasx, canvasy);
+                break;
+        }
         break;
     case "downarrow":
-        ctx.drawImage(downarrow, canvasx, canvasy);
+        switch(mapid) {
+            case 0:
+                ctx.filter = "hue-rotate(0deg)";
+                ctx.drawImage(downarrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 1:
+                ctx.filter = "hue-rotate(250deg)";
+                ctx.drawImage(downarrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 2:
+                ctx.filter = "hue-rotate(100deg)";
+                ctx.drawImage(downarrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 3:
+                ctx.filter = "hue-rotate(160deg)";
+                ctx.drawImage(downarrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 4:
+                ctx.filter = "hue-rotate(180deg) brightness(50%) grayscale(50%)";
+                ctx.drawImage(downarrow, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            default:
+                ctx.drawImage(downarrow, canvasx, canvasy);
+                break;
+        }
         break;
     default:
       ctx.drawImage(sheet, 0, 0, 20, 20, canvasx, canvasy, 30, 30);
