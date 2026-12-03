@@ -17,13 +17,13 @@ body {
     padding-top: 5px;
 }
 
-@media (width <= 1000px) {
+@media (max-width: 1000px) {
     #wrapper {
         width: 100%;
     }
 }
 
-@media (width <= 800px) {
+@media (max-width: 800px) {
     main {
         flex-direction: column;
     }
@@ -96,7 +96,7 @@ button:disabled {
     /*align-items: center;*/
 }
 
-@media (width <= 450px) {
+@media (max-width: 450px) {
     #main-buttons {
         flex-direction: column;
     }
