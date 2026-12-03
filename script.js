@@ -839,10 +839,10 @@ async function updatePosition(direction) {
     if (!dark) {
         torchSteps++;
     }
-    if (torchSteps > 2000 && torchSteps < 30000) {
+    if (torchSteps > 40 && torchSteps < 80) {
         lessDark = true;
     }
-    if (torchSteps > 30000) {
+    if (torchSteps > 80) {
         lessDark = false;
         dark = true;
         torchSteps = 0;
@@ -888,7 +888,7 @@ window.onload = (event) => {
     drawBackground(0, 0);
     drawChara();
     eventLock();
-    text.innerHTML = "<p>The goal of this game is to find the treasure chest, plus all the keys needed to open it. Click the directional buttons to move.</p><p>If you toggle on keyboard controls, use the arrow keys to move, the enter key to \"continue\", and L to refill your lamp.</p>";
+    text.innerHTML = "<p>The goal of this game is to find the treasure chest, plus all the keys needed to open it. Click the directional buttons to move. Collect extra keys and use as little light as possible for a higher score.</p><p>If you toggle on keyboard controls, use the arrow keys to move, the enter key to \"continue\", and L to refill your lamp.</p>";
 }
 
 //button listeners
