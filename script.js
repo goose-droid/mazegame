@@ -644,7 +644,7 @@ function manageButtons() {
 }
 
 function foundChest(objectindex) {
-    text.innerHTML = "<p>You found the treasure chest!<p>";
+    text.innerHTML = "<p>You found the treasure chest!</p>";
     switch(numberOfKeys) {
         case 0:
             drawRightImage(img_chest00);
@@ -839,10 +839,10 @@ async function updatePosition(direction) {
     if (!dark) {
         torchSteps++;
     }
-    if (torchSteps > 35 && torchSteps < 70) {
+    if (torchSteps > 40 && torchSteps < 75) {
         lessDark = true;
     }
-    if (torchSteps > 70) {
+    if (torchSteps > 75) {
         lessDark = false;
         dark = true;
         torchSteps = 0;
