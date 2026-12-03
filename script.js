@@ -129,6 +129,8 @@ let objectcoords = [
 ];
 
 //object type. main index is map id, inner indices same as in objects array
+//this is currently useless and stupid because they're all exits.
+//but i'll probably reuse this code for a different kind of game with different kinds of objects so
 let objecttypes = [
     [ "exit", "exit", "exit" ],
     [ "exit", "exit", "exit", "exit", "exit" ],
@@ -146,6 +148,7 @@ let objectinfos = [
     [ [caves, 6, 3], [caves, 8, 13] ]
 ];
 
+//see the note above about the objecttypes array.
 let objectsprites = [
     [ null, null, null ],
     [ null, null, null, null, null ],
@@ -897,10 +900,10 @@ async function updatePosition(direction) {
     if (!dark) {
         torchSteps++;
     }
-    if (torchSteps > 40 && torchSteps < 75) {
+    if (torchSteps > 35 && torchSteps < 70) {
         lessDark = true;
     }
-    if (torchSteps > 75) {
+    if (torchSteps > 70) {
         lessDark = false;
         dark = true;
         torchSteps = 0;
