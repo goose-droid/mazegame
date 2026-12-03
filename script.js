@@ -386,8 +386,35 @@ function drawRightImage(imageName) {
 function drawTile (type, canvasx, canvasy) {
    switch (type) {
     case "wall":
-      ctx.drawImage(wall, canvasx, canvasy);
-      break;
+        switch(mapid) {
+            case 0:
+                ctx.drawImage(wall, canvasx, canvasy);
+                break;
+            case 1:
+                ctx.filter = "hue-rotate(45deg)";
+                ctx.drawImage(wall, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 2:
+                ctx.filter = "hue-rotate(90deg)";
+                ctx.drawImage(wall, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 3:
+                ctx.filter = "hue-rotate(125deg)";
+                ctx.drawImage(wall, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            case 4:
+                ctx.filter = "hue-rotate(180deg)";
+                ctx.drawImage(wall, canvasx, canvasy);
+                ctx.filter = "none";
+                break;
+            default:
+                ctx.drawImage(wall, canvasx, canvasy);
+                break;
+        }
+        break;
     case "path":
       ctx.drawImage(path, canvasx, canvasy);
       break;
