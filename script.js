@@ -673,7 +673,7 @@ function foundChest(objectindex) {
         text.innerHTML += `<p>Unfortunately, you have ${numberOfKeys} key(s), but need ${keysneededtowin} keys to open the box.</p>`;
     } else {
         let extrakeys = numberOfKeys - keysneededtowin;
-        let score = (torches) + (2 * extrakeys);
+        let score = (3 * torches) + (5 * extrakeys);
         text.innerHTML += `<p>Using ${keysneededtowin} keys, you opened the box and found a great treasure! You won the game with ${torches} refills remaining and collected ${extrakeys} extra keys.</p><p>Score: ${score}</p><p>To play again, refresh the page. The keys and chest are in a different spot every time!`;
         gameover = true;
         disableButtons();
@@ -839,10 +839,10 @@ async function updatePosition(direction) {
     if (!dark) {
         torchSteps++;
     }
-    if (torchSteps > 40 && torchSteps < 80) {
+    if (torchSteps > 35 && torchSteps < 70) {
         lessDark = true;
     }
-    if (torchSteps > 80) {
+    if (torchSteps > 70) {
         lessDark = false;
         dark = true;
         torchSteps = 0;
