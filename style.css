@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&display=swap');
 
 body {
-    margin-left: 25px;
+    
     background-image: url("pattern49.jpg");
     color: white;
     font-family: "Special Elite", monospace;
@@ -15,8 +15,21 @@ body {
     background-color: black;
     padding: 20px;
     padding-top: 5px;
-
 }
+
+@media (width <= 1000px) {
+    #wrapper {
+        width: 100%;
+    }
+}
+
+@media (width <= 800px) {
+    main {
+        flex-direction: column;
+    }
+}
+
+
 
 main {
     display: flex;
@@ -81,6 +94,12 @@ button:disabled {
     flex-direction: row;
     justify-content: space-around;
     /*align-items: center;*/
+}
+
+@media (width <= 450px) {
+    #main-buttons {
+        flex-direction: column;
+    }
 }
 
 #location {
