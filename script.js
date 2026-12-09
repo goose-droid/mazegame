@@ -1012,7 +1012,7 @@ function ghostAttack() {
 
 async function displayGhostEncounter() {
     const message = await encountertiling();
-    drawTile("ghost", 30, 30);
+    drawTile("ghost", 60, 60);
     ButtonContinue.removeAttribute("disabled");
 }
 
