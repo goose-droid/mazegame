@@ -252,6 +252,7 @@ let ghosts = true;
 let loremipsumpool = [];
 let loremipsumspell = [];
 let hintlocations = [];
+let loremipsumspellorder = [];
 
 
 // *******************************************************
@@ -394,7 +395,7 @@ function generateKeyLocations() {
 function getLoremIpsumPool() {
     let loremipsumcopy = loremipsum.map(x => x);
 
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 13; i++) {
         let remove = Math.floor(Math.random() * loremipsumcopy.length);
         loremipsumcopy.splice(remove, 1);     
     }
@@ -405,10 +406,15 @@ function getLoremIpsumPool() {
 
 function getLoremIpsumSpell() {
     let loremipsumpoolcopy = loremipsumpool.map(x => x);
-    for (let i = 0; i < 5; i++) {
+    let wordschosen = 0;
+    while (wordschosen < 5) {
         let selection = Math.floor(Math.random() * loremipsumpoolcopy.length);
-        loremipsumspell.push(loremipsumpoolcopy[selection]);
-        loremipsumpoolcopy.splice(selection, 1);
+        if (loremipsumpoolcopy[selection]){
+            loremipsumspell.push(loremipsumpoolcopy[selection]);
+            loremipsumspellorder.push(selection);
+            delete loremipsumpoolcopy[selection];
+            wordschosen++;
+        }    
     }
 }
 
@@ -1148,7 +1154,8 @@ generateKeyLocations();
 handleLoremIpsum();
 console.log(`loremipsum pool: ${loremipsumpool}`);
 console.log(`loremipsum spell: ${loremipsumspell}`);
-console.log(hintlocations);
+console.log(`loremipsum spell order: ${loremipsumspellorder}`);
+console.log(`hint locations: ${hintlocations}`);
 
 //load the first map
 loadMap(groundfloor, 7, 1);
