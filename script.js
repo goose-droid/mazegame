@@ -532,7 +532,7 @@ function drawBackground(xoffset, yoffset) {
             } else if (lessDark) {
                 drawLessDark();
             } else {
-                //drawFrame();
+                drawFrame();
             }
             j++;
         }
