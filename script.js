@@ -525,6 +525,7 @@ function drawTile (type, canvasx, canvasy) {
         break;
     case "hint":
         ctx.drawImage(hint, canvasx, canvasy);
+        break;
     default:
       ctx.drawImage(sheet, 0, 0, 20, 20, canvasx, canvasy, 30, 30);
       break;
@@ -588,6 +589,10 @@ function drawBackground(xoffset, yoffset) {
                 //apply chest sprite if applicable
                 if (chestlocation[0] == mapid && chestlocation[1] == squaresCoords[j][0] && chestlocation[2] == squaresCoords[j][1]) {
                     drawTile("box", (30 * k) + xoffset, (30 * i) + yoffset);
+                }
+                //apply hint sprite if applicable
+                if (hintlocations[mapid][0] == squaresCoords[j][0] && hintlocations[mapid][1] == squaresCoords[j][1]) {
+                    drawTile("hint", (30 * k) + xoffset, (30 * i) + yoffset);
                 }
 
             }
@@ -684,6 +689,19 @@ function checkKeys(){
 function checkChest() {
     if (chestlocation[0] == mapid && chestlocation[1] == x && chestlocation[2] == y) {
         foundChest();
+        return true;
+    } else {
+        return false;
+    }
+}
+
+function lookAtHint() {
+    text.innerHTML = `<p>You found a spell hint! It says:</p><p class="hint">${mapid + 1}: ${loremipsumspell[mapid]}</p>`;
+}
+
+function checkHint(){
+    if (hintlocations[mapid][0] == x && hintlocations[mapid][1] == y) {
+        lookAtHint();
         return true;
     } else {
         return false;
@@ -1140,8 +1158,9 @@ async function updatePosition(direction) {
     //console.log(`ischest ${ischest}`);
     let isobject = checkObjects();
     //console.log(`isobject ${isobject}`);
+    let ishint = checkHint();
     if (ghosts) {
-        if (!justghosted && !iskey && !ischest && !isobject) {
+        if (!justghosted && !iskey && !ischest && !isobject && !ishint) {
             checkGhost();
         } else if (justghosted > 0) {
             justghosted--;
