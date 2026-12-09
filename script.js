@@ -185,6 +185,16 @@ const ButtonUseTorch = document.querySelector("#use-torch");
 //continue button
 const ButtonContinue = document.querySelector("#continue");
 
+//use torch on ghost button
+const ButtonUseTorchGhost = document.querySelector("#use-torch-ghost");
+
+//Spellwords buttons
+const ButtonSpellWord0 = document.querySelector("#spell-0");
+const ButtonSpellWord1 = document.querySelector("#spell-1");
+const ButtonSpellWord2 = document.querySelector("#spell-2");
+const ButtonSpellWord3 = document.querySelector("#spell-3");
+const ButtonSpellWord4 = document.querySelector("#spell-4");
+
 //sprite sheet
 const sheet = document.getElementById("source");
 
@@ -231,7 +241,7 @@ let arrowKeys = false;
 let resizedmap = false;
 let dark = true;
 let lessDark = false;
-let torches = 10;
+let torches = 20;
 let torchSteps = 0;
 let gameover = false;
 let y = 0;
@@ -256,6 +266,9 @@ let loremipsumpool = [];
 let loremipsumspell = [];
 let hintlocations = [];
 let loremipsumspellorder = [];
+let spellattempt = [];
+let spellwordbuttonspressed = 0;
+let ghostsdefeated = 0;
 
 
 // *******************************************************
@@ -469,7 +482,6 @@ function applySquaresCoords() {
 function eventLock() {
     locked = true;
     disableButtons();
-    ButtonContinue.classList.remove("hidden");
 }
 
 
@@ -769,7 +781,7 @@ function foundChest(objectindex) {
         text.innerHTML += `<p>Unfortunately, you have ${numberOfKeys} key(s), but need ${keysneededtowin} keys to open the box.</p>`;
     } else {
         let extrakeys = numberOfKeys - keysneededtowin;
-        let score = (3 * torches) + (5 * extrakeys);
+        let score = (2 * torches) + (6 * extrakeys);
         text.innerHTML += `<p>Using ${keysneededtowin} keys, you opened the box and found a great treasure! You won the game with ${torches} refills remaining and collected ${extrakeys} extra keys.</p><p>Score: ${score}</p><p>To play again, refresh the page. The keys and chest are in a different spot every time!`;
         gameover = true;
         disableButtons();
@@ -1079,7 +1091,7 @@ function encountertiling() {
 }
 
 function checkGhost() {
-    let ghostchance = (mapid * 4) + 4;
+    let ghostchance = mapid + 5;
     let ghostroll = Math.floor(Math.random() * 100);
     //console.log(ghostroll);
     if (ghostroll <= ghostchance) {
@@ -1087,17 +1099,129 @@ function checkGhost() {
     }
 }
 
+function revealGhostButtons() {
+    ButtonUseTorchGhost.classList.remove("hidden");
+    ButtonSpellWord0.classList.remove("hidden");
+    ButtonSpellWord1.classList.remove("hidden");
+    ButtonSpellWord2.classList.remove("hidden");
+    ButtonSpellWord3.classList.remove("hidden");
+    ButtonSpellWord4.classList.remove("hidden");
+}
+
+function hideGhostButtons(){
+    ButtonUseTorchGhost.classList.add("hidden");
+    ButtonSpellWord0.classList.add("hidden");
+    ButtonSpellWord1.classList.add("hidden");
+    ButtonSpellWord2.classList.add("hidden");
+    ButtonSpellWord3.classList.add("hidden");
+    ButtonSpellWord4.classList.add("hidden");
+}
+
+function enableGhostButtons() {
+    ButtonUseTorchGhost.removeAttribute("disabled");
+    ButtonSpellWord0.removeAttribute("disabled");
+    ButtonSpellWord1.removeAttribute("disabled");
+    ButtonSpellWord2.removeAttribute("disabled");
+    ButtonSpellWord3.removeAttribute("disabled");
+    ButtonSpellWord4.removeAttribute("disabled");
+}
+
+function setGhostText() {
+    text.innerHTML = '<p>Uh oh! A ghost!</p><p>Use light to scare it away, or attempt to say the spell of banishing!</p>';
+    ButtonSpellWord0.innerHTML= `${loremipsumpool[0]}`;
+    ButtonSpellWord1.innerHTML= `${loremipsumpool[1]}`;
+    ButtonSpellWord2.innerHTML= `${loremipsumpool[2]}`;
+    ButtonSpellWord3.innerHTML= `${loremipsumpool[3]}`;
+    ButtonSpellWord4.innerHTML= `${loremipsumpool[4]}`;
+}
+
 function ghostAttack() {
     eventLock();
-    justghosted = 5;
-    text.innerHTML = "<p>Uh oh! A ghost!</p>";
+    justghosted = 10;
+    setGhostText();
+    revealGhostButtons();
     displayGhostEncounter();
 }
 
 async function displayGhostEncounter() {
     const message = await encountertiling();
     drawTile("ghost", 60, 60);
+    enableGhostButtons();
+}
+
+function useTorchOnGhost() {
+    torches--;
+    torchText.innerHTML = `<p>Refills left: ${torches}</p>`;
+    if (torches < 1) {
+        ButtonUseTorch.setAttribute("disabled", "disabled");
+    };
+    ghostsdefeated++;
+    if (ghostsdefeated == 15) {
+        ghosts = false;
+    }
+    text.innerHTML = "";
+    hideGhostButtons();
+    drawBackground(0, 0);
+    drawChara();
+    locked = false;
+    manageButtons();
+}
+
+function checkSpellAttempt() {
+    for (let i = 0; i < 5; i++) {
+        if (spellattempt[i] !== loremipsumspellorder[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function ghostFightWin() {
+    spellattempt = [];
+    spellwordbuttonspressed = 0;
+    eventLock();
+    text.innerHTML = "That's the right spell! You gained more lamp oil.";
+    torches++;
+    torchText.innerHTML = `<p>Refills left: ${torches}</p>`;
+    ghostsdefeated++;
+    if (ghostsdefeated == 15) {
+        ghosts = false;
+    }
+    hideGhostButtons();
+    ButtonContinue.classList.remove("hidden");
     ButtonContinue.removeAttribute("disabled");
+    drawBackground(0, 0);
+    drawChara();
+}
+
+function ghostFightLoss() {
+    spellattempt = [];
+    spellwordbuttonspressed = 0;
+    eventLock();
+    text.innerHTML = "That spell was incorrect! You lost extra oil.";
+    torches = torches - 2;
+    torchText.innerHTML = `<p>Refills left: ${torches}</p>`;
+    if (torches < 1) {
+        ButtonUseTorch.setAttribute("disabled", "disabled");
+    };
+    hideGhostButtons();
+    ButtonContinue.classList.remove("hidden");
+    ButtonContinue.removeAttribute("disabled");
+    drawBackground(0, 0);
+    drawChara();
+}
+
+function clickSpellWord(button, spellwordnumber) {
+    button.setAttribute("disabled", "disabled");
+    spellattempt.push(spellwordnumber);
+    spellwordbuttonspressed++;
+    if (spellwordbuttonspressed == 5) {
+        if (checkSpellAttempt()) {
+            ghostFightWin();
+        } else {
+            ghostFightLoss();
+        }
+    }
 }
 
 //handles movement, updating the pictures, refreshing the
@@ -1199,8 +1323,9 @@ window.onload = (event) => {
     drawBackground(0, 0);
     drawChara();
     eventLock();
+    ButtonContinue.classList.remove("hidden");
     ButtonContinue.removeAttribute("disabled");
-    text.innerHTML = "<p>Find the treasure chest and at least 5 keys. Collect extra keys and use as little light as possible for a higher score! Keyboard controls: arrow keys to move, enter to \"continue\", and L to refill your lamp.</p>";
+    text.innerHTML = "<p>Find the treasure chest and at least 5 keys. Collect extra keys and use as little light as possible for a higher score!</p><p>If you meet a ghost, you can choose to either use up one light refill to scare it away, or you can attempt to say the magic words in the correct order for the banishing spell. You can find a hint for the banishing spell on each floor of the maze. Correctly say the spell, and you'll get an extra refill. Incorrectly say the spell, and you'll lose two light refills.</p><p>Keyboard controls: arrow keys to move, enter to \"continue\", and L to refill your lamp.</p>";
 }
 
 //button listeners
@@ -1296,4 +1421,24 @@ document.addEventListener("keydown", function(event)  {
                 break;
         }
     }
+});
+
+//listen for ghost buttons
+ButtonUseTorchGhost.addEventListener("click", () => {
+    useTorchOnGhost();
+});
+ButtonSpellWord0.addEventListener("click", () => {
+    clickSpellWord(ButtonSpellWord0, 0);
+});
+ButtonSpellWord1.addEventListener("click", () => {
+    clickSpellWord(ButtonSpellWord1, 1);
+});
+ButtonSpellWord2.addEventListener("click", () => {
+    clickSpellWord(ButtonSpellWord2, 2);
+});
+ButtonSpellWord3.addEventListener("click", () => {
+    clickSpellWord(ButtonSpellWord3, 3);
+});
+ButtonSpellWord4.addEventListener("click", () => {
+    clickSpellWord(ButtonSpellWord4, 4);
 });

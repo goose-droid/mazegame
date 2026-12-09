@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chicle&family=Felipa&display=swap');
 
 body {
     
@@ -83,6 +84,15 @@ button:focus-visible {
 button:disabled {
     background-color: rgb(151, 134, 112);
     cursor:default;
+}
+
+.spellword {
+    display: block;
+    padding: 15px;
+    border: none;
+    font-family: "Felipa", serif;
+    font-size: 20px;
+    margin: 15px;
 }
 
 .fullbutton {
