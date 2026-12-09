@@ -245,6 +245,7 @@ let tileClassNames = [];
 let keylocations = [];
 let chestlocation = [];
 let justghosted = 0;
+let ghosts = false;
 
 
 // *******************************************************
@@ -996,7 +997,7 @@ function encountertiling() {
 function checkGhost() {
     let ghostchance = (mapid * 4) + 4;
     let ghostroll = Math.floor(Math.random() * 100);
-    console.log(ghostroll);
+    //console.log(ghostroll);
     if (ghostroll <= ghostchance) {
         ghostAttack();
     }
@@ -1073,12 +1074,13 @@ async function updatePosition(direction) {
     //console.log(`ischest ${ischest}`);
     let isobject = checkObjects();
     //console.log(`isobject ${isobject}`);
-    if (!justghosted && !iskey && !ischest && !isobject) {
-        checkGhost();
-    } else if (justghosted > 0) {
-        justghosted--;
-    }
-    
+    if (ghosts) {
+        if (!justghosted && !iskey && !ischest && !isobject) {
+            checkGhost();
+        } else if (justghosted > 0) {
+            justghosted--;
+        }
+    }   
 }
 
 // *******************************************************
@@ -1101,8 +1103,8 @@ torchText.innerHTML = `<p>Refills left: ${torches}</p>`;
 
 //draw starting position after spritesheet loads
 window.onload = (event) => {
-    console.log(canvas.width);
-    console.log(canvas.height);
+    //console.log(canvas.width);
+    //console.log(canvas.height);
     // apply starting data
     drawBackground(0, 0);
     drawChara();
