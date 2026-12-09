@@ -869,7 +869,7 @@ function encountertiling() {
 
     //let lasttime = performance.now;
     let lasttime;
-    let frameduration = 60;
+    let frameduration = 30;
     let i = 0;
     if (lessDark) {
         i = 16;
@@ -969,14 +969,14 @@ function encountertiling() {
                         drawTile("dark", 90, 90);
                         break;
                     default:
-                        console.log("tiling animation error. i>24");
+                        console.log("holding a few frames");
                         break;
                 }
                 i++;
                 lasttime = timestamp;
             }
             
-            if (i < 25) {
+            if (i < 35) {
                 
                 /*setTimeout(() => {
                     requestAnimationFrame(loop);
