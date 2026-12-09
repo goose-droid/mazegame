@@ -200,6 +200,9 @@ const path = document.getElementById("path");
 //ghost image
 const ghost = document.getElementById("ghost");
 
+//hint image
+const hint = document.getElementById("note");
+
 //right images
 const img_key = document.getElementById("key");
 const img_chest00 = document.getElementById("chest00");
@@ -520,6 +523,8 @@ function drawTile (type, canvasx, canvasy) {
     case "ghost":
         ctx.drawImage(ghost, canvasx, canvasy);
         break;
+    case "hint":
+        ctx.drawImage(hint, canvasx, canvasy);
     default:
       ctx.drawImage(sheet, 0, 0, 20, 20, canvasx, canvasy, 30, 30);
       break;
