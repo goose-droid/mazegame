@@ -1091,7 +1091,7 @@ function encountertiling() {
 }
 
 function checkGhost() {
-    let ghostchance = mapid + 4;
+    let ghostchance = mapid + 3;
     let ghostroll = Math.floor(Math.random() * 100);
     //console.log(ghostroll);
     if (ghostroll <= ghostchance) {
@@ -1137,7 +1137,7 @@ function setGhostText() {
 
 function ghostAttack() {
     eventLock();
-    justghosted = 10;
+    justghosted = 15;
     setGhostText();
     revealGhostButtons();
     displayGhostEncounter();
