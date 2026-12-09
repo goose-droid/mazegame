@@ -249,6 +249,9 @@ let keylocations = [];
 let chestlocation = [];
 let justghosted = 0;
 let ghosts = true;
+let loremipsumpool = [];
+let loremipsumspell = [];
+let hintlocations = [];
 
 
 // *******************************************************
@@ -291,9 +294,6 @@ function loadMap(map, startx, starty) {
     console.log(objecttypes);
     console.log(objectinfos);
     console.log(objectsprites);*/
-
-
-    
 }
 
 function generateKeyLocations() {
@@ -363,6 +363,58 @@ function generateKeyLocations() {
 
     //console.log(keylocations);
 
+    //finding location for spell hints
+
+    maps.forEach((map) => {
+
+        let badcoords = true;
+        let temptiles = map.slice(-1 * (map[0][0]));
+        let temptileclassnames = map[1];
+
+        while (badcoords == true) {
+            let tempx = getRandomWidth(map[0][0]);
+            let tempy = getRandomHeight(map[0][1]);
+            if (temptileclassnames[temptiles[tempx][tempy]] == "path") {
+                let tempkeyindex = keylocations.findIndex(target => target[0] === chestmap[0][4] && target[1] === tempx && target[tempy] === y);
+                if (tempkeyindex == -1){
+                    if (tempx != chestlocation[1] && tempy != chestlocation[2]) {
+                        badcoords = false;
+                        hintlocations.push([tempx, tempy]);
+                    }
+                }
+            }
+        }
+
+    })
+
+}
+
+//get lorem ipsum pool
+
+function getLoremIpsumPool() {
+    let loremipsumcopy = loremipsum.map(x => x);
+
+    for (let i = 0; i < 8; i++) {
+        let remove = Math.floor(Math.random() * loremipsumcopy.length);
+        loremipsumcopy.splice(remove, 1);     
+    }
+    loremipsumpool = loremipsumcopy;
+    
+    
+}
+
+function getLoremIpsumSpell() {
+    let loremipsumpoolcopy = loremipsumpool.map(x => x);
+    for (let i = 0; i < 5; i++) {
+        let selection = Math.floor(Math.random() * loremipsumpoolcopy.length);
+        loremipsumspell.push(loremipsumpoolcopy[selection]);
+        loremipsumpoolcopy.splice(selection, 1);
+    }
+}
+
+function handleLoremIpsum() {
+    getLoremIpsumPool();
+    getLoremIpsumSpell();
 }
 
 // removing pickup objects from objecttypes array
@@ -1093,6 +1145,10 @@ async function updatePosition(direction) {
 //start up sequence
 
 generateKeyLocations();
+handleLoremIpsum();
+console.log(`loremipsum pool: ${loremipsumpool}`);
+console.log(`loremipsum spell: ${loremipsumspell}`);
+console.log(hintlocations);
 
 //load the first map
 loadMap(groundfloor, 7, 1);
