@@ -2,9 +2,10 @@
 
 body {
     
-    background-image: url("pattern49.jpg");
+    background-image: url("img/pattern49.jpg");
     color: white;
     font-family: "Special Elite", monospace;
+    margin: 0;
 }
 
 #wrapper {
@@ -14,13 +15,23 @@ body {
     border: 10px ridge saddlebrown;
     background-color: black;
     padding: 20px;
+    margin-top: 10px;
     padding-top: 5px;
 }
 
 
+.home-link {
+    text-align: center;
+    margin-top: 25px;
+}
 
+a {
+    color: #c9c9c9;
+}
 
-
+a:hover {
+    color: white;
+}
 
 main {
     display: flex;
@@ -34,9 +45,15 @@ main {
     justify-content: center;
 }
 
+#canvas {
+    width: 210px;
+    aspect-ratio: 1;
+}
+
 .flex {
     display: flex;
     flex-direction: column;
+    justify-content:flex-start;
 }
 
 p {
@@ -79,6 +96,26 @@ button:disabled {
     padding-right: 10px;
     padding-top: 5px;
 }
+
+.smallbutton {
+    line-height: 26px;
+    height: 26px;
+    width: 200px;
+    font-family: "Special Elite", monospace;
+    font-size: 16px;
+    margin: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 5px;
+}
+
+#arrow-keys-status, #map-size-status {
+    margin: 0;
+    padding: 5px;
+    font-size: 14px;
+    line-height: 5px;
+}
+
 
 #main-buttons {
     display:flex;
@@ -125,9 +162,6 @@ h1 {
     padding-right: 10px;
 }
 
-#toggle-arrow-keys {
-    margin: 5px;
-}
 
 #minimap {
     display:flex;
@@ -158,7 +192,8 @@ canvas {
 
 @media (max-width: 1000px) {
     #wrapper {
-        width: 100%;
+        width: 85%;
+        margin: 0;
     }
 }
 
@@ -169,6 +204,9 @@ canvas {
 }
 
 @media (max-width: 450px) {
+    canvas {
+        margin: 5px;
+    }
     #main-buttons {
         flex-direction: column;
         justify-content: center;

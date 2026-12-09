@@ -173,6 +173,9 @@ const ButtonWest = document.querySelector("#ButtonWest");
 //arrow keys toggle button
 const ButtonToggleArrowKeys = document.querySelector("#toggle-arrow-keys");
 
+//map size toggle button
+const ButtonToggleMapSize = document.querySelector("#toggle-map-size");
+
 //use torch button
 const ButtonUseTorch = document.querySelector("#use-torch");
 
@@ -185,13 +188,11 @@ const sheet = document.getElementById("source");
 //temp person sprite
 const character = document.getElementById("character");
 
-//arrow sprites
-const uparrow = document.getElementById("uparrow");
-const downarrow = document.getElementById("downarrow");
+//wall and stairs spritesheets
+const wallsstairssheet = document.getElementById("wallsstairssheet");
 
-//floor and wall sprites
+//path sprite
 const path = document.getElementById("path");
-const wall = document.getElementById("wall");
 
 //right images
 const img_key = document.getElementById("key");
@@ -208,14 +209,17 @@ const ctx = canvas.getContext("2d");
 const rightcanvas = document.getElementById("right-canvas");
 const rightctx = rightcanvas.getContext("2d");
 
+
 //text
 const locationdisplay = document.querySelector("#location");
 const text = document.querySelector("#text");
 const keysText = document.querySelector("#arrow-keys-status");
 const torchText = document.querySelector("#torch-count");
+const sizeText = document.querySelector("#map-size-status");
 
 let testing = false;
 let arrowKeys = false;
+let resizedmap = false;
 let dark = true;
 let lessDark = false;
 let torches = 10;
@@ -247,7 +251,7 @@ function loadMap(map, startx, starty) {
     //slice layout
     tiles = [];
     tiles = map.slice(-1 * (map[0][0]));
-    console.log(tiles);
+    //console.log(tiles);
 
     //map width, height, name
     mapwidth = map[0][0];
@@ -255,10 +259,10 @@ function loadMap(map, startx, starty) {
     mapname = map[0][3];
     mapid = map[0][4];
     defaulttile = map[0][2];
-    console.log(mapwidth);
-    console.log(mapheight);
-    console.log(defaulttile);
-    console.log(mapname);
+    //console.log(mapwidth);
+    //console.log(mapheight);
+    //console.log(defaulttile);
+    //console.log(mapname);
 
     //set starting position
     x = startx;
@@ -326,7 +330,7 @@ function generateKeyLocations() {
         }
         
     }
-    console.log(`keysplaced ` + keysplaced);
+    //console.log(`keysplaced ` + keysplaced);
 
     let badcoords = true;
     let chestmap = getRandomMap();
@@ -413,124 +417,37 @@ function drawRightImage(imageName) {
 function drawTile (type, canvasx, canvasy) {
    switch (type) {
     case "wall":
-        switch(mapid) {
-            case 0:
-                ctx.filter = "hue-rotate(0deg)";
-                ctx.drawImage(wall, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 1:
-                ctx.filter = "hue-rotate(250deg)";
-                ctx.drawImage(wall, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 2:
-                ctx.filter = "hue-rotate(100deg)";
-                ctx.drawImage(wall, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 3:
-                ctx.filter = "hue-rotate(160deg)";
-                ctx.drawImage(wall, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 4:
-                ctx.filter = "hue-rotate(180deg) brightness(50%) grayscale(50%)";
-                ctx.drawImage(wall, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            default:
-                ctx.drawImage(wall, canvasx, canvasy);
-                break;
-        }
+        ctx.drawImage(wallsstairssheet, 0, (mapid * 30), 30, 30, canvasx, canvasy, 30, 30);
         break;
     case "path":
-      ctx.drawImage(path, canvasx, canvasy);
-      break;
+        ctx.drawImage(path, canvasx, canvasy);
+        break;
     case "mossyfloor":
-      ctx.drawImage(sheet, 60, 0, 30, 30, canvasx, canvasy, 30, 30);
-      break;
+        ctx.drawImage(sheet, 60, 0, 30, 30, canvasx, canvasy, 30, 30);
+        break;
     case "water":
-      ctx.drawImage(sheet, 90, 0, 30, 30, canvasx, canvasy, 30, 30);
-      break;
+        ctx.drawImage(sheet, 90, 0, 30, 30, canvasx, canvasy, 30, 30);
+        break;
     case "warp":
-      ctx.drawImage(sheet, 0, 30, 30, 30, canvasx, canvasy, 30, 30);
-      break;
+        ctx.drawImage(sheet, 0, 30, 30, 30, canvasx, canvasy, 30, 30);
+        break;
     case "person":
-      ctx.drawImage(character, canvasx, canvasy);
-      break;
+        ctx.drawImage(character, canvasx, canvasy);
+        break;
     case "key":
-      ctx.drawImage(sheet, 60, 30, 30, 30, canvasx, canvasy, 30, 30);
-      break;
+        ctx.drawImage(sheet, 60, 30, 30, 30, canvasx, canvasy, 30, 30);
+        break;
     case "box":
-      ctx.drawImage(sheet, 90, 30, 30, 30, canvasx, canvasy, 30, 30);
-      break;
+        ctx.drawImage(sheet, 90, 30, 30, 30, canvasx, canvasy, 30, 30);
+        break;
     case "dark":
         ctx.fillRect(canvasx, canvasy, 30, 30);
         break;
     case "uparrow":
-        switch(mapid) {
-            case 0:
-                ctx.filter = "hue-rotate(0deg)";
-                ctx.drawImage(uparrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 1:
-                ctx.filter = "hue-rotate(250deg)";
-                ctx.drawImage(uparrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 2:
-                ctx.filter = "hue-rotate(100deg)";
-                ctx.drawImage(uparrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 3:
-                ctx.filter = "hue-rotate(160deg)";
-                ctx.drawImage(uparrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 4:
-                ctx.filter = "hue-rotate(180deg) brightness(50%) grayscale(50%)";
-                ctx.drawImage(uparrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            default:
-                ctx.drawImage(uparrow, canvasx, canvasy);
-                break;
-        }
+        ctx.drawImage(wallsstairssheet, 30, (mapid * 30), 30, 30, canvasx, canvasy, 30, 30);
         break;
     case "downarrow":
-        switch(mapid) {
-            case 0:
-                ctx.filter = "hue-rotate(0deg)";
-                ctx.drawImage(downarrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 1:
-                ctx.filter = "hue-rotate(250deg)";
-                ctx.drawImage(downarrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 2:
-                ctx.filter = "hue-rotate(100deg)";
-                ctx.drawImage(downarrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 3:
-                ctx.filter = "hue-rotate(160deg)";
-                ctx.drawImage(downarrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            case 4:
-                ctx.filter = "hue-rotate(180deg) brightness(50%) grayscale(50%)";
-                ctx.drawImage(downarrow, canvasx, canvasy);
-                ctx.filter = "none";
-                break;
-            default:
-                ctx.drawImage(downarrow, canvasx, canvasy);
-                break;
-        }
+        ctx.drawImage(wallsstairssheet, 60, (mapid * 30), 30, 30, canvasx, canvasy, 30, 30);
         break;
     default:
       ctx.drawImage(sheet, 0, 0, 20, 20, canvasx, canvasy, 30, 30);
@@ -620,7 +537,7 @@ function drawChara() {
 //for testing
 function displayLocation() {
 
-    locationdisplay.innerHTML = `<p>Location: ${mapname}</p>`;     
+    locationdisplay.innerHTML = `<p>${mapname}</p>`;     
    
 }
 
@@ -629,7 +546,7 @@ async function checkObjects() {
     let objectindex = objectcoords[mapid].findIndex(target => target[0] === x && target[1] === y);
     //findIndex returns -1 if target not in array
     if (objectindex != -1){
-        console.log(objecttypes[mapid][objectindex]);
+        //console.log(objecttypes[mapid][objectindex]);
         switch(objecttypes[mapid][objectindex]) {
             case "key":
                 pickup(objectindex);
@@ -646,15 +563,15 @@ async function checkObjects() {
             case "exit":
                 disableButtons();
                 const messagefadeout = await fadeout();
-                console.log(messagefadeout);
+                //console.log(messagefadeout);
                 loadMap(objectinfos[mapid][objectindex][0], objectinfos[mapid][objectindex][1], objectinfos[mapid][objectindex][2]);
                 applySquaresCoords();
                 const messagefadein = await fadein();
-                console.log(messagefadein);
+                //console.log(messagefadein);
                 manageButtons();
                 break;
             default:
-                console.log("error: no case for this type of object in checkObjects switch");
+                //console.log("error: no case for this type of object in checkObjects switch");
                 break;
         }
     }
@@ -747,7 +664,7 @@ function disableButtons() {
     ButtonEast.setAttribute("disabled", "disabled");
     ButtonWest.setAttribute("disabled", "disabled");
     ButtonUseTorch.setAttribute("disabled", "disabled");
-    console.log("buttons disabled");
+    //console.log("buttons disabled");
 }
 
 function useTorch(){
@@ -765,31 +682,44 @@ function useTorch(){
 
 function scrollBackground (xoffset , yoffset) {
 
+    let lasttime = performance.now;
+    let frameduration = 0.6666666666;
+
     return new Promise((resolve) => {
         
-        function loop() {
+        function loop(timestamp) {
             drawBackground(xoffset, yoffset);
             drawChara();
 
-            if (xoffset > 0) {
-                xoffset--;
-                xoffset--;
-            } else if (xoffset < 0) {
-                xoffset++;
-                xoffset++;
-            }
-            if (yoffset > 0) {
-                yoffset--;
-                yoffset--;
-            } else if (yoffset < 0) {
-                yoffset++;
-                yoffset++;
+            let elapsed = timestamp - lasttime;
+
+            let istime = (elapsed > frameduration);
+            //console.log(`istime: ${istime}`);
+
+            if (istime) {
+                if (xoffset > 0) {
+                    xoffset--;
+                    xoffset--;
+                } else if (xoffset < 0) {
+                    xoffset++;
+                    xoffset++;
+                }
+                if (yoffset > 0) {
+                    yoffset--;
+                    yoffset--;
+                } else if (yoffset < 0) {
+                    yoffset++;
+                    yoffset++;
+                }
             }
 
+            lasttime = timestamp;
+
             if (xoffset != 0 || yoffset != 0) {
-                setTimeout(() => {
+                /*setTimeout(() => {
                     requestAnimationFrame(loop);
-                }, 1000/60); //1000/x where x is targeted fps
+                }, 1000/60); //1000/x where x is targeted fps*/
+                requestAnimationFrame(loop);
                 
             } else {
                 resolve("scrolling done");
@@ -802,28 +732,38 @@ function scrollBackground (xoffset , yoffset) {
 function fadeout() {
 
     let transparency = 1;
+    let lasttime = performance.now;
+    let frameduration = 0.6666666666;
 
     return new Promise((resolve) => {
-        function loop() {
+        function loop(timestamp) {
             ctx.globalAlpha = transparency;
             ctx.clearRect(0, 0, 210, 210);
             drawBackground(0, 0);
             ctx.globalAlpha = 1;
             drawChara();
             ctx.globalAlpha = transparency;
+
+            let elapsed = timestamp - lasttime;
+
+            let istime = (elapsed > frameduration);
+            //console.log(`istime: ${istime}`);
             
-            if (transparency > .5) {
-                transparency = transparency - .03;
+            if (istime) {
+                if (transparency > .5) {
+                    transparency = transparency - .03;
 
-            } else {
-                transparency = transparency - .06;
+                } else {
+                    transparency = transparency - .06;
 
+                }
+                //console.log(transparency);
             }
-            console.log(transparency);
+
+            lasttime = timestamp;
+                
             if (transparency > 0) {
-                setTimeout(() => {
-                    requestAnimationFrame(loop);
-                }, 1000/60);
+                requestAnimationFrame(loop);
             } else {
                 ctx.globalAlpha = 1;
                 drawChara();
@@ -910,7 +850,7 @@ async function updatePosition(direction) {
     }
     applySquaresCoords();
     const message = await scrollBackground(xoffset, yoffset);
-    console.log(message);
+    //console.log(message);
     //clear textbox and right canvas
     clearRightCanvas();
     text.innerHTML = "";
@@ -918,9 +858,9 @@ async function updatePosition(direction) {
     if (!gameover && !locked) {
         manageButtons();
     }
-    console.log(mapid);
-    console.log(x);
-    console.log(y);
+    //console.log(mapid);
+    //console.log(x);
+    //console.log(y);
     checkKeys();
     checkChest();
     checkObjects();
@@ -941,10 +881,13 @@ loadMap(groundfloor, 7, 1);
 applySquaresCoords();
 
 keysText.innerHTML = "<p>Keyboard input disabled</p>";
+sizeText.innerHTML = "<p>Current: real size</p>";
 torchText.innerHTML = `<p>Refills left: ${torches}</p>`;
 
 //draw starting position after spritesheet loads
 window.onload = (event) => {
+    console.log(canvas.width);
+    console.log(canvas.height);
     // apply starting data
     drawBackground(0, 0);
     drawChara();
@@ -981,6 +924,23 @@ ButtonToggleArrowKeys.addEventListener("click", () => {
     } else {
         arrowKeys = true;
         keysText.innerHTML = "<p>Keyboard input enabled</p>";
+    }
+})
+
+//listen for map size button
+ButtonToggleMapSize.addEventListener("click", () => {
+    if (resizedmap) {
+        resizedmap = false;
+        canvas.style.width = "210px";
+        drawBackground();
+        drawChara();
+        sizeText.innerHTML = "<p>Current: real size</p>";
+    } else {
+        resizedmap = true;
+        canvas.style.width = "100%";
+        drawBackground();
+        drawChara();
+        sizeText.innerHTML = "<p>Current: scaled</p>"
     }
 })
 
