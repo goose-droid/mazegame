@@ -1091,7 +1091,7 @@ function encountertiling() {
 }
 
 function checkGhost() {
-    let ghostchance = mapid + 5;
+    let ghostchance = mapid + 4;
     let ghostroll = Math.floor(Math.random() * 100);
     //console.log(ghostroll);
     if (ghostroll <= ghostchance) {
