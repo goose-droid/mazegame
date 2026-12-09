@@ -245,7 +245,7 @@ let tileClassNames = [];
 let keylocations = [];
 let chestlocation = [];
 let justghosted = 0;
-let ghosts = false;
+let ghosts = true;
 
 
 // *******************************************************
