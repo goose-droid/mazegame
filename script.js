@@ -194,6 +194,9 @@ const wallsstairssheet = document.getElementById("wallsstairssheet");
 //path sprite
 const path = document.getElementById("path");
 
+//ghost image
+const ghost = document.getElementById("ghost");
+
 //right images
 const img_key = document.getElementById("key");
 const img_chest00 = document.getElementById("chest00");
@@ -241,6 +244,7 @@ let mapid = -1;
 let tileClassNames = [];
 let keylocations = [];
 let chestlocation = [];
+let justghosted = 0;
 
 
 // *******************************************************
@@ -283,6 +287,9 @@ function loadMap(map, startx, starty) {
     console.log(objecttypes);
     console.log(objectinfos);
     console.log(objectsprites);*/
+
+
+    
 }
 
 function generateKeyLocations() {
@@ -397,7 +404,6 @@ function applySquaresCoords() {
 function eventLock() {
     locked = true;
     disableButtons();
-    ButtonContinue.removeAttribute("disabled");
     ButtonContinue.classList.remove("hidden");
 }
 
@@ -448,6 +454,9 @@ function drawTile (type, canvasx, canvasy) {
         break;
     case "downarrow":
         ctx.drawImage(wallsstairssheet, 60, (mapid * 30), 30, 30, canvasx, canvasy, 30, 30);
+        break;
+    case "ghost":
+        ctx.drawImage(ghost, canvasx, canvasy);
         break;
     default:
       ctx.drawImage(sheet, 0, 0, 20, 20, canvasx, canvasy, 30, 30);
@@ -541,7 +550,7 @@ function displayLocation() {
    
 }
 
-async function checkObjects() {
+function checkObjects() {
     //see if there is an object at x, y by trying to assign the index for it. 
     let objectindex = objectcoords[mapid].findIndex(target => target[0] === x && target[1] === y);
     //findIndex returns -1 if target not in array
@@ -550,43 +559,67 @@ async function checkObjects() {
         switch(objecttypes[mapid][objectindex]) {
             case "key":
                 pickup(objectindex);
+                return true;
                 break;
             case "box":
                 foundChest(objectindex);
+                return true;
                 break;
             case "warp":
                 x = objectinfos[mapid][objectindex][0];
                 y = objectinfos[mapid][objectindex][1];
                 applySquaresCoords();
                 drawBackground(0,0);
+                return true;
                 break;
             case "exit":
-                disableButtons();
+                /*disableButtons();
                 const messagefadeout = await fadeout();
                 //console.log(messagefadeout);
                 loadMap(objectinfos[mapid][objectindex][0], objectinfos[mapid][objectindex][1], objectinfos[mapid][objectindex][2]);
                 applySquaresCoords();
                 const messagefadein = await fadein();
                 //console.log(messagefadein);
-                manageButtons();
+                manageButtons();*/
+                teleport(objectinfos[mapid][objectindex][0], objectinfos[mapid][objectindex][1], objectinfos[mapid][objectindex][2]);
+                return true;
                 break;
             default:
                 //console.log("error: no case for this type of object in checkObjects switch");
+                return true;
                 break;
         }
+        
+    } else {
+        return false;
     }
+}
+
+async function teleport(destinationmap, destinationx, destinationy) {
+    disableButtons();
+    const messagefadeout = await fadeout();
+    loadMap(destinationmap, destinationx, destinationy);
+    applySquaresCoords();
+    const messagefadein = await fadein();
+    manageButtons();
 }
 
 function checkKeys(){
     let keyindex = keylocations.findIndex(target => target[0] === mapid && target[1] === x && target[2] === y);
     if (keyindex != -1) {
         pickupkey(keyindex);
+        return true;
+    } else {
+        return false;
     }
 }
 
 function checkChest() {
     if (chestlocation[0] == mapid && chestlocation[1] == x && chestlocation[2] == y) {
         foundChest();
+        return true;
+    } else {
+        return false;
     }
 }
 
@@ -682,14 +715,18 @@ function useTorch(){
 
 function scrollBackground (xoffset , yoffset) {
 
-    let lasttime = performance.now;
-    let frameduration = 0.6666666666;
+    let lasttime;
+    let frameduration = 15;
 
     return new Promise((resolve) => {
         
         function loop(timestamp) {
             drawBackground(xoffset, yoffset);
             drawChara();
+
+            if (!lasttime) {
+                lasttime = timestamp;
+            }
 
             let elapsed = timestamp - lasttime;
 
@@ -711,9 +748,10 @@ function scrollBackground (xoffset , yoffset) {
                     yoffset++;
                     yoffset++;
                 }
+                lasttime = timestamp;
             }
 
-            lasttime = timestamp;
+            
 
             if (xoffset != 0 || yoffset != 0) {
                 /*setTimeout(() => {
@@ -732,8 +770,8 @@ function scrollBackground (xoffset , yoffset) {
 function fadeout() {
 
     let transparency = 1;
-    let lasttime = performance.now;
-    let frameduration = 0.6666666666;
+    let lasttime;
+    let frameduration = 15;
 
     return new Promise((resolve) => {
         function loop(timestamp) {
@@ -743,6 +781,10 @@ function fadeout() {
             ctx.globalAlpha = 1;
             drawChara();
             ctx.globalAlpha = transparency;
+            
+            if (!lasttime) {
+                lasttime = timestamp;
+            }
 
             let elapsed = timestamp - lasttime;
 
@@ -758,9 +800,8 @@ function fadeout() {
 
                 }
                 //console.log(transparency);
+                lasttime = timestamp;
             }
-
-            lasttime = timestamp;
                 
             if (transparency > 0) {
                 requestAnimationFrame(loop);
@@ -779,26 +820,41 @@ function fadeout() {
 function fadein() {
 
     let transparency = 0;
+    let lasttime;
+    let frameduration = 15;
 
     return new Promise((resolve) => {
-        function loop() {
+        function loop(timestamp) {
             ctx.globalAlpha = transparency;
             ctx.clearRect(0, 0, 210, 210);
             drawBackground(0, 0);
             ctx.globalAlpha = 1;
             drawChara();
             ctx.globalAlpha = transparency;
-            if (transparency > .5) {
-                transparency = transparency + .03;
-  
-            } else {
-                transparency = transparency + .06;
 
+            if (!lasttime) {
+                lasttime = timestamp;
             }
+
+            let elapsed = timestamp - lasttime;
+
+            let istime = (elapsed > frameduration);
+
+            if (istime) {
+                if (transparency > .5) {
+                    transparency = transparency + .03;
+    
+                } else {
+                    transparency = transparency + .06;
+
+                }
+                lasttime = timestamp;
+            }
+                
             if (transparency < 1) {
-                setTimeout(() => {
-                    requestAnimationFrame(loop);
-                }, 1000/60);
+
+                requestAnimationFrame(loop);
+
             } else {
                 ctx.globalAlpha = 1;
 
@@ -807,6 +863,156 @@ function fadein() {
         }
         requestAnimationFrame(loop)
     });
+}
+
+function encountertiling() {
+
+    //let lasttime = performance.now;
+    let lasttime;
+    let frameduration = 60;
+    let i = 0;
+    if (lessDark) {
+        i = 16;
+    } else if (dark) {
+        i = 24;
+    }
+
+    return new Promise((resolve) => {
+        
+        function loop(timestamp) {
+
+            if (!lasttime) {
+                lasttime = timestamp;
+            }
+            let elapsed = timestamp - lasttime;
+            //console.log(elapsed)
+
+            let istime = (elapsed > frameduration);
+            //console.log(`istime: ${istime}`);
+
+            if (istime) {
+                //console.log(i);
+                switch (i) {
+                    case 0:
+                        drawTile("dark", 30, 30);
+                        break;
+                    case 1:
+                        drawTile("dark", 60, 30);
+                        break;
+                    case 2:
+                        drawTile("dark", 90, 30);
+                        break;
+                    case 3:
+                        drawTile("dark", 120, 30);
+                        break;
+                    case 4:
+                        drawTile("dark", 150, 30);
+                        break;
+                    case 5:
+                        drawTile("dark", 150, 60);
+                        break;
+                    case 6:
+                        drawTile("dark", 150, 90);
+                        break;
+                    case 7:
+                        drawTile("dark", 150, 120);
+                        break;
+                    case 8:
+                        drawTile("dark", 150, 150);
+                        break;
+                    case 9:
+                        drawTile("dark", 120, 150);
+                        break;
+                    case 10:
+                        drawTile("dark", 90, 150);
+                        break;
+                    case 11:
+                        drawTile("dark", 60, 150);
+                        break;
+                    case 12:
+                        drawTile("dark", 30, 150);
+                        break;
+                    case 13:
+                        drawTile("dark", 30, 120);
+                        break;
+                    case 14:
+                        drawTile("dark", 30, 90);
+                        break;
+                    case 15:
+                        drawTile("dark", 30, 60);
+                        break;
+                    case 16:
+                        drawTile("dark", 60, 60);
+                        break;
+                    case 17:
+                        drawTile("dark", 90, 60);
+                        break;
+                    case 18:
+                        drawTile("dark", 120, 60);
+                        break;
+                    case 19:
+                        drawTile("dark", 120, 90);
+                        break;
+                    case 20:
+                        drawTile("dark", 120, 120);
+                        break;
+                    case 21:
+                        drawTile("dark", 90, 120);
+                        break;
+                    case 22:
+                        drawTile("dark", 60, 120);
+                        break;
+                    case 23:
+                        drawTile("dark", 60, 90);
+                        break;
+                    case 24:
+                        drawTile("dark", 90, 90);
+                        break;
+                    default:
+                        console.log("tiling animation error. i>24");
+                        break;
+                }
+                i++;
+                lasttime = timestamp;
+            }
+            
+            if (i < 25) {
+                
+                /*setTimeout(() => {
+                    requestAnimationFrame(loop);
+                }, 1000/60); //1000/x where x is targeted fps*/
+                requestAnimationFrame(loop);
+                
+                
+            } else {
+                resolve("tiling done");
+            }
+        }       
+        requestAnimationFrame(loop);
+    });
+
+}
+
+function checkGhost() {
+    let ghostchance = (mapid * 4) + 5;
+    let ghostroll = Math.floor(Math.random() * 100);
+    console.log(ghostroll);
+    if (ghostroll <= ghostchance) {
+        ghostAttack();
+    }
+}
+
+function ghostAttack() {
+    eventLock();
+    justghosted = 5;
+    text.innerHTML = "<p>Uh oh! A ghost!</p>";
+    displayGhostEncounter();
+}
+
+async function displayGhostEncounter() {
+    const message = await encountertiling();
+    drawTile("ghost", 30, 30);
+    ButtonContinue.removeAttribute("disabled");
 }
 
 //handles movement, updating the pictures, refreshing the
@@ -861,9 +1067,18 @@ async function updatePosition(direction) {
     //console.log(mapid);
     //console.log(x);
     //console.log(y);
-    checkKeys();
-    checkChest();
-    checkObjects();
+    let iskey = checkKeys();
+    //console.log(`iskey ${iskey}`);
+    let ischest = checkChest();
+    //console.log(`ischest ${ischest}`);
+    let isobject = checkObjects();
+    //console.log(`isobject ${isobject}`);
+    if (!justghosted && !iskey && !ischest && !isobject) {
+        checkGhost();
+    } else if (justghosted > 0) {
+        justghosted--;
+    }
+    
 }
 
 // *******************************************************
@@ -892,6 +1107,7 @@ window.onload = (event) => {
     drawBackground(0, 0);
     drawChara();
     eventLock();
+    ButtonContinue.removeAttribute("disabled");
     text.innerHTML = "<p>Find the treasure chest and at least 5 keys. Collect extra keys and use as little light as possible for a higher score! Keyboard controls: arrow keys to move, enter to \"continue\", and L to refill your lamp.</p>";
 }
 
@@ -947,6 +1163,8 @@ ButtonToggleMapSize.addEventListener("click", () => {
 //listen for continue button
 ButtonContinue.addEventListener("click", () => {
     locked = false;
+    drawBackground(0, 0);
+    drawChara();
     manageButtons();
     text.innerHTML = "";
 })
