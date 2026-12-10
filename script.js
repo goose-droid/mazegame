@@ -1118,7 +1118,9 @@ function hideGhostButtons(){
 }
 
 function enableGhostButtons() {
-    ButtonUseTorchGhost.removeAttribute("disabled");
+    if (torches > 0){
+        ButtonUseTorchGhost.removeAttribute("disabled");
+    }
     ButtonSpellWord0.removeAttribute("disabled");
     ButtonSpellWord1.removeAttribute("disabled");
     ButtonSpellWord2.removeAttribute("disabled");
@@ -1198,15 +1200,19 @@ function ghostFightLoss() {
     spellattempt = [];
     spellwordbuttonspressed = 0;
     eventLock();
-    text.innerHTML = "That spell was incorrect! You lost extra oil.";
-    torches = torches - 2;
-    torchText.innerHTML = `<p>Refills left: ${torches}</p>`;
-    if (torches < 1) {
-        ButtonUseTorch.setAttribute("disabled", "disabled");
-    };
+    text.innerHTML = "<p>That spell was incorrect! You lost extra oil.</p>";
     hideGhostButtons();
-    ButtonContinue.classList.remove("hidden");
-    ButtonContinue.removeAttribute("disabled");
+    if (torches > 1) {
+        torches = torches - 2;
+        torchText.innerHTML = `<p>Refills left: ${torches}</p>`;
+        if (torches < 1) {
+            ButtonUseTorch.setAttribute("disabled", "disabled");
+        };    
+        ButtonContinue.classList.remove("hidden");
+        ButtonContinue.removeAttribute("disabled");
+    } else {
+        text.innerHTML += "<p>You are out of light! Game over. Refresh to try again!</p>";
+    }
     drawBackground(0, 0);
     drawChara();
 }
