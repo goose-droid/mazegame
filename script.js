@@ -1115,6 +1115,12 @@ function hideGhostButtons(){
     ButtonSpellWord2.classList.add("hidden");
     ButtonSpellWord3.classList.add("hidden");
     ButtonSpellWord4.classList.add("hidden");
+    ButtonUseTorchGhost.setAttribute("disabled", "disabled");
+    ButtonSpellWord0.setAttribute("disabled", "disabled");
+    ButtonSpellWord1.setAttribute("disabled", "disabled");
+    ButtonSpellWord2.setAttribute("disabled", "disabled");
+    ButtonSpellWord3.setAttribute("disabled", "disabled");
+    ButtonSpellWord4.setAttribute("disabled", "disabled");
 }
 
 function enableGhostButtons() {
