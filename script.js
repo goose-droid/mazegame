@@ -241,7 +241,7 @@ let arrowKeys = false;
 let resizedmap = false;
 let dark = true;
 let lessDark = false;
-let torches = 20;
+let torches = 25;
 let torchSteps = 0;
 let gameover = false;
 let y = 0;
@@ -782,7 +782,7 @@ function foundChest(objectindex) {
     } else {
         let extrakeys = numberOfKeys - keysneededtowin;
         let score = (2 * torches) + (6 * extrakeys);
-        text.innerHTML += `<p>Using ${keysneededtowin} keys, you opened the box and found a great treasure! You won the game with ${torches} refills remaining and collected ${extrakeys} extra keys.</p><p>Score: ${score}</p><p>To play again, refresh the page. The keys and chest are in a different spot every time!`;
+        text.innerHTML += `<p>Using ${keysneededtowin} keys, you opened the box and found a great treasure! You won the game with ${torches} refills remaining, collected ${extrakeys} extra keys, and banished ${ghostsdefeated} ghosts.</p><p>Score: ${score}</p><p>To play again, refresh the page. The keys and chest are in a different spot every time!`;
         gameover = true;
         disableButtons();
     }
@@ -974,6 +974,8 @@ function encountertiling() {
         i = 24;
     }
 
+    const spiralEncounterAnimation = [[30, 30], [60, 30], [90, 30], [120, 30], [150, 30], [150, 60], [150, 90], [150, 120], [150, 150], [120, 150], [90, 150], [60, 150], [30, 150], [30, 120], [30, 90], [30, 60], [60, 60], [90, 60], [120, 60], [120, 90], [120, 120], [90, 120], [60, 120], [60, 90], [90, 90]];
+
     return new Promise((resolve) => {
         
         function loop(timestamp) {
@@ -989,86 +991,11 @@ function encountertiling() {
 
             if (istime) {
                 //console.log(i);
-                switch (i) {
-                    case 0:
-                        drawTile("dark", 30, 30);
-                        break;
-                    case 1:
-                        drawTile("dark", 60, 30);
-                        break;
-                    case 2:
-                        drawTile("dark", 90, 30);
-                        break;
-                    case 3:
-                        drawTile("dark", 120, 30);
-                        break;
-                    case 4:
-                        drawTile("dark", 150, 30);
-                        break;
-                    case 5:
-                        drawTile("dark", 150, 60);
-                        break;
-                    case 6:
-                        drawTile("dark", 150, 90);
-                        break;
-                    case 7:
-                        drawTile("dark", 150, 120);
-                        break;
-                    case 8:
-                        drawTile("dark", 150, 150);
-                        break;
-                    case 9:
-                        drawTile("dark", 120, 150);
-                        break;
-                    case 10:
-                        drawTile("dark", 90, 150);
-                        break;
-                    case 11:
-                        drawTile("dark", 60, 150);
-                        break;
-                    case 12:
-                        drawTile("dark", 30, 150);
-                        break;
-                    case 13:
-                        drawTile("dark", 30, 120);
-                        break;
-                    case 14:
-                        drawTile("dark", 30, 90);
-                        break;
-                    case 15:
-                        drawTile("dark", 30, 60);
-                        break;
-                    case 16:
-                        drawTile("dark", 60, 60);
-                        break;
-                    case 17:
-                        drawTile("dark", 90, 60);
-                        break;
-                    case 18:
-                        drawTile("dark", 120, 60);
-                        break;
-                    case 19:
-                        drawTile("dark", 120, 90);
-                        break;
-                    case 20:
-                        drawTile("dark", 120, 120);
-                        break;
-                    case 21:
-                        drawTile("dark", 90, 120);
-                        break;
-                    case 22:
-                        drawTile("dark", 60, 120);
-                        break;
-                    case 23:
-                        drawTile("dark", 60, 90);
-                        break;
-                    case 24:
-                        drawTile("dark", 90, 90);
-                        break;
-                    default:
-                        console.log("holding a few frames");
-                        break;
+
+                if (i < spiralEncounterAnimation.length) {
+                    drawTile("dark", spiralEncounterAnimation[i][0], spiralEncounterAnimation[i][1]);
                 }
+                
                 i++;
                 lasttime = timestamp;
             }
@@ -1091,7 +1018,7 @@ function encountertiling() {
 }
 
 function checkGhost() {
-    let ghostchance = mapid + 3;
+    let ghostchance = mapid + 2;
     let ghostroll = Math.floor(Math.random() * 100);
     //console.log(ghostroll);
     if (ghostroll <= ghostchance) {
@@ -1337,7 +1264,7 @@ window.onload = (event) => {
     eventLock();
     ButtonContinue.classList.remove("hidden");
     ButtonContinue.removeAttribute("disabled");
-    text.innerHTML = "<p>Find the treasure chest and at least 5 keys. Collect extra keys and use as little light as possible for a higher score!</p><p>If you meet a ghost, you can choose to either use up one light refill to scare it away, or you can attempt to say the magic words in the correct order for the banishing spell. You can find a hint for the banishing spell on each floor of the maze. Correctly say the spell, and you'll get an extra refill. Incorrectly say the spell, and you'll lose two light refills.</p><p>Keyboard controls: arrow keys to move, enter to \"continue\", and L to refill your lamp.</p>";
+    text.innerHTML = "<p>Find the treasure chest and at least 5 keys. Collect extra keys and use as little light as possible for a higher score!</p><p>If you meet a ghost, you can choose to either use up one lamp refill to scare it away, or you can attempt to say the magic words in the correct order for the banishing spell. <p>You can find a hint for the banishing spell on each floor of the maze, written on scraps of paper.</p><p>Correctly say the spell, and you'll get one extra refill. Incorrectly say the spell, and you'll lose two light refills.</p><p>Keyboard controls: arrow keys to move, enter to \"continue\", and L to refill your lamp.</p>";
 }
 
 //button listeners
