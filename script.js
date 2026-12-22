@@ -135,14 +135,11 @@ let exitTargets = [
     [ [caves, 6, 3], [caves, 8, 13] ]
 ];
 
-
 const keysneededtowin = 5;
 const totalkeys = 8;
 
 //lorem ipsum words
 const loremipsum = ["lorem", "ipsum", "dolor", "sit", "amet", "consectetur", "adipiscing", "elit", "sed", "do", "eiusmod", "tempor", "incididunt", "ut", "labore", "et", "magna", "aliqua"];
-
-
 
 //creating constants for document elements
 
