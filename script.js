@@ -4,8 +4,6 @@
 
 //Maps
 
-
-
 // first array contains the width of the map (eg. number of arrays),
 // the height of the map (eg. number of items in each array),
 // the default tile (for borders), the map name, and the map ID.
@@ -117,7 +115,7 @@ const catacombs = [
 
 const maps = [groundfloor, basement, cellar, caves, catacombs];
 
-// Maze objects
+// Maze exits
 
 //location of exits in maze. index is map id. x, y
 let exitCoords = [
