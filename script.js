@@ -119,8 +119,8 @@ const maps = [groundfloor, basement, cellar, caves, catacombs];
 
 // Maze objects
 
-//table of objects in maze. index is map id
-let objectcoords = [
+//location of exits in maze. index is map id. x, y
+let exitCoords = [
     [ [1, 10], [10, 7], [8, 13] ],
     [ [1, 10], [10, 7], [8, 13], [3, 5], [13, 13] ],
     [ [3, 5], [13, 13], [1, 13], [6, 6], [13, 5] ],
@@ -128,19 +128,8 @@ let objectcoords = [
     [ [6, 3], [8, 13] ]
 ];
 
-//object type. main index is map id, inner indices same as in objects array
-//this is currently useless and stupid because they're all exits.
-//but i'll probably reuse this code for a different kind of game with different kinds of objects so
-let objecttypes = [
-    [ "exit", "exit", "exit" ],
-    [ "exit", "exit", "exit", "exit", "exit" ],
-    [ "exit", "exit", "exit", "exit", "exit" ],
-    [ "exit", "exit", "exit", "exit", "exit"],
-    [ "exit", "exit"]
-];
-
-//needed extra info for each object
-let objectinfos = [
+//where each exit leads. map, x, y
+let exitTargets = [
     [ [basement, 1, 10], [basement, 10, 7], [basement, 8, 13] ],
     [ [groundfloor, 1, 10], [groundfloor, 10, 7], [groundfloor, 8, 13], [cellar, 3, 5], [cellar, 13, 13] ],
     [ [basement, 3, 5], [basement, 13, 13], [caves, 1, 13], [caves, 6, 6], [caves, 13, 5] ],
@@ -148,14 +137,6 @@ let objectinfos = [
     [ [caves, 6, 3], [caves, 8, 13] ]
 ];
 
-//see the note above about the objecttypes array.
-let objectsprites = [
-    [ null, null, null ],
-    [ null, null, null, null, null ],
-    [ null, null, null, null, null ],
-    [ null, null, null, null, null ],
-    [ null, null]
-];
 
 const keysneededtowin = 5;
 const totalkeys = 8;
@@ -303,13 +284,13 @@ function loadMap(map, startx, starty) {
     tileClassNames = map[1];
     /*
     //slice object arrays
-    objectcoords = map[1];
+    exitCoords = map[1];
     objecttypes = map[2];
-    objectinfos = map[3];
+    exitTargets = map[3];
     objectsprites = map[4];
-    console.log(objectcoords);
+    console.log(exitCoords);
     console.log(objecttypes);
-    console.log(objectinfos);
+    console.log(exitTargets);
     console.log(objectsprites);*/
 }
 
@@ -457,7 +438,7 @@ function pickup(objectindex) {
             break;
     }
     objecttypes[mapid].splice(objectindex, 1, null);
-    objectcoords[mapid].splice(objectindex, 1, [100, 100]); //has to be coordinates or findIndex doesn't work later
+    exitCoords[mapid].splice(objectindex, 1, [100, 100]); //has to be coordinates or findIndex doesn't work later
 }*/
 
 function pickupkey(keyindex) {
@@ -585,14 +566,7 @@ function drawBackground(xoffset, yoffset) {
                 //apply map tiles
                 //console.log(tileClassNames[tiles[squaresCoords[j][0]][squaresCoords[j][1]]]);
                 drawTile(tileClassNames[tiles[squaresCoords[j][0]][squaresCoords[j][1]]], (30 * k)  + xoffset, (30 * i)  + yoffset );
-                
-                //apply object sprites if applicable
-                let objectindex = objectcoords[mapid].findIndex(target => target[0] === squaresCoords[j][0] && target[1] === squaresCoords[j][1]);
-                if (objectindex != -1) {
-                    if (objectsprites[mapid][objectindex]) {
-                        drawTile(objectsprites[mapid][objectindex], (30 * k)  + xoffset, (30 * i)  + yoffset);
-                    }
-                }
+
                 //apply key sprites if applicable
                 let keyindex = keylocations.findIndex(target => target[0] === mapid && target[1] === squaresCoords[j][0] && target[2] === squaresCoords[j][1]);
                 if (keyindex != -1) {
@@ -634,46 +608,11 @@ function displayLocation() {
    
 }
 
-function checkObjects() {
-    //see if there is an object at x, y by trying to assign the index for it. 
-    let objectindex = objectcoords[mapid].findIndex(target => target[0] === x && target[1] === y);
-    //findIndex returns -1 if target not in array
-    if (objectindex != -1){
-        //console.log(objecttypes[mapid][objectindex]);
-        switch(objecttypes[mapid][objectindex]) {
-            case "key":
-                pickup(objectindex);
-                return true;
-                break;
-            case "box":
-                foundChest(objectindex);
-                return true;
-                break;
-            case "warp":
-                x = objectinfos[mapid][objectindex][0];
-                y = objectinfos[mapid][objectindex][1];
-                applySquaresCoords();
-                drawBackground(0,0);
-                return true;
-                break;
-            case "exit":
-                /*disableButtons();
-                const messagefadeout = await fadeout();
-                //console.log(messagefadeout);
-                loadMap(objectinfos[mapid][objectindex][0], objectinfos[mapid][objectindex][1], objectinfos[mapid][objectindex][2]);
-                applySquaresCoords();
-                const messagefadein = await fadein();
-                //console.log(messagefadein);
-                manageButtons();*/
-                teleport(objectinfos[mapid][objectindex][0], objectinfos[mapid][objectindex][1], objectinfos[mapid][objectindex][2]);
-                return true;
-                break;
-            default:
-                //console.log("error: no case for this type of object in checkObjects switch");
-                return true;
-                break;
-        }
-        
+function checkExits(){
+    let exitIndex = exitCoords[mapid].findIndex(target =>target[0] === x && target[1] === y );
+    if (exitIndex != -1) {
+        teleport(exitTargets[mapid][exitIndex][0], exitTargets[mapid][exitIndex][1], exitTargets[mapid][exitIndex][2]);
+        return true;
     } else {
         return false;
     }
@@ -1219,11 +1158,11 @@ async function updatePosition(direction) {
     //console.log(`iskey ${iskey}`);
     let ischest = checkChest();
     //console.log(`ischest ${ischest}`);
-    let isobject = checkObjects();
+    let isexit = checkExits();
     //console.log(`isobject ${isobject}`);
     let ishint = checkHint();
     if (ghosts) {
-        if (!justghosted && !iskey && !ischest && !isobject && !ishint) {
+        if (!justghosted && !iskey && !ischest && !isexit && !ishint) {
             checkGhost();
         } else if (justghosted > 0) {
             justghosted--;
